@@ -1,0 +1,79 @@
+# Composants Astro - Bonnes Pratiques
+
+## Structure des Composants
+Tous les composants Astro doivent suivre cette structure :
+
+```astro
+---
+// 1. Imports TypeScript/JavaScript
+import Layout from '../layouts/Layout.astro';
+import type { ComponentProps } from '../types';
+
+// 2. Props avec types TypeScript
+export interface Props {
+  title: string;
+  description?: string;
+  variant?: 'primary' | 'secondary';
+}
+
+const { title, description, variant = 'primary' } = Astro.props;
+
+// 3. Logique du composant
+const classes = `base-class ${variant === 'primary' ? 'primary-styles' : 'secondary-styles'}`;
+---
+
+<!-- 4. Template HTML avec Tailwind -->
+<div class={classes}>
+  <h2 class="text-2xl font-bold text-gray-900 dark:text-white">
+    {title}
+  </h2>
+  {description && (
+    <p class="mt-2 text-gray-600 dark:text-gray-300">
+      {description}
+    </p>
+  )}
+  <slot />
+</div>
+
+<style>
+  /* 5. Styles scoped si nécessaire (préférer Tailwind) */
+</style>
+
+## Conventions par Section
+
+### Composants Numérotique
+- Préfixe : `Course`, `Lesson`, `Learning`
+- Classes Tailwind : `bg-blue-50`, `text-blue-900`, `border-blue-200`
+- Icônes : Lucide icons pour l'éducation
+
+### Composants Informatique
+- Préfixe : `Tech`, `Code`, `Help`
+- Classes Tailwind : `bg-green-50`, `text-green-900`, `border-green-200`
+- Icônes : Icônes techniques (terminal, code, etc.)
+
+### Composants Services
+- Préfixe : `Service`, `Pricing`, `Booking`
+- Classes Tailwind : `bg-purple-50`, `text-purple-900`, `border-purple-200`
+- Icônes : Icônes business et paiement
+
+### Composants Infographie
+- Préfixe : `Design`, `Portfolio`, `Creative`
+- Classes Tailwind : `bg-pink-50`, `text-pink-900`, `border-pink-200`
+- Icônes : Icônes créatives et design
+
+### Composants Vidéo
+- Préfixe : `Video`, `Edit`, `Production`
+- Classes Tailwind : `bg-red-50`, `text-red-900`, `border-red-200`
+- Icônes : Icônes vidéo et montage
+
+## Bonnes Pratiques
+1. **Toujours typer les props** avec TypeScript
+2. **Utiliser Tailwind** plutôt que CSS custom
+3. **Prévoir le mode sombre** avec les classes `dark:`
+4. **Optimiser les images** avec `@astrojs/image`
+5. **Utiliser des slots** pour la flexibilité
+6. **Composants réutilisables** dans `components/common/`
+description:
+globs:
+alwaysApply: false
+---

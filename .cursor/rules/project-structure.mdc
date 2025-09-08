@@ -1,0 +1,59 @@
+# Structure du Projet - Portfolio de Compétences Informatiques
+
+Ce projet Astro/Tailwind présente vos compétences dans plusieurs domaines :
+
+## Architecture du Projet
+- **Framework** : Astro pour la génération de sites statiques
+- **Styling** : Tailwind CSS pour un design moderne et responsive
+- **Structure** : Organisation modulaire par domaines de compétences
+
+## Sections Principales
+
+### 1. Numérotique (Cours et Formation)
+- Localisation : `src/pages/numerotique/` et `src/components/numerotique/`
+- Contenu : Cours, tutoriels, ressources pédagogiques
+- Composants : CourseCard, LessonPreview, ProgressTracker
+
+### 2. Informatique (Cours et Aide)
+- Localisation : `src/pages/informatique/` et `src/components/informatique/`
+- Contenu : Cours techniques, aide personnalisée, consultations
+- Composants : TechCourse, HelpRequest, ConsultationBooking
+
+### 3. Aide Rémunérée
+- Localisation : `src/pages/services/` et `src/components/services/`
+- Contenu : Services payants, tarifs, réservations
+- Composants : ServiceCard, PricingTable, BookingForm
+
+### 4. Infographie
+- Localisation : `src/pages/infographie/` et `src/components/infographie/`
+- Contenu : Portfolio, créations, services de design
+- Composants : Gallery, DesignShowcase, ProjectCard
+
+### 5. Montage Vidéo
+- Localisation : `src/pages/video/` et `src/components/video/`
+- Contenu : Réalisations vidéo, services de montage
+- Composants : VideoPlayer, ProjectReel, EditingServices
+
+## Conventions de Nommage
+- **Pages** : kebab-case (ex: `aide-informatique.astro`)
+- **Composants** : PascalCase (ex: `ServiceCard.astro`)
+- **Assets** : kebab-case avec préfixes par section (ex: `numerotique-hero.jpg`)
+
+## Structure des Fichiers
+```
+src/
+├── components/
+│   ├── common/          # Composants réutilisables
+│   ├── numerotique/     # Composants spécifiques numérotique
+│   ├── informatique/    # Composants spécifiques informatique
+│   ├── services/        # Composants services rémunérés
+│   ├── infographie/     # Composants infographie
+│   └── video/          # Composants montage vidéo
+├── layouts/            # Layouts Astro
+├── pages/             # Pages du site
+└── styles/           # Styles globaux et utilitaires
+```
+description:
+globs:
+alwaysApply: false
+---

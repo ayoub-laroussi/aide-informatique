@@ -1,0 +1,277 @@
+# Interfaces TypeScript - Portfolio
+
+## Types Communs
+
+### Types de Base
+```typescript
+// Types génériques réutilisables
+export type Status = 'draft' | 'published' | 'archived';
+export type Level = 'debutant' | 'intermediaire' | 'avance' | 'expert';
+export type Priority = 'low' | 'normal' | 'high' | 'urgent';
+
+// Informations de contact
+export interface ContactInfo {
+  name: string;
+  email: string;
+  phone?: string;
+  company?: string;
+  message?: string;
+}
+
+// Métadonnées communes
+export interface BaseMetadata {
+  id: string;
+  title: string;
+  description: string;
+  slug: string;
+  createdAt: Date;
+  updatedAt: Date;
+  publishedAt?: Date;
+  status: Status;
+  featured: boolean;
+  tags: string[];
+  author?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  ogImage?: string;
+}
+
+// Ressources (fichiers, liens, etc.)
+export interface Resource {
+  id: string;
+  title: string;
+  type: 'pdf' | 'video' | 'link' | 'code' | 'image';
+  url: string;
+  size?: number; // en bytes
+  duration?: string; // pour les vidéos
+}
+
+// Témoignages
+export interface Testimonial {
+  id: string;
+  clientName: string;
+  clientCompany?: string;
+  clientRole?: string;
+  content: string;
+  rating: 1 | 2 | 3 | 4 | 5;
+  projectType?: string;
+  date: Date;
+  avatar?: string;
+  verified: boolean;
+}
+```
+
+### Props des Composants Astro
+```typescript
+// Props communes pour les composants de section
+export interface SectionProps {
+  title: string;
+  subtitle?: string;
+  description?: string;
+  className?: string;
+  background?: 'default' | 'gray' | 'gradient';
+  centered?: boolean;
+}
+
+// Props pour les cartes de contenu
+export interface CardProps {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  link?: string;
+  linkText?: string;
+  badge?: string;
+  badgeColor?: string;
+  className?: string;
+}
+
+// Props pour les boutons
+export interface ButtonProps {
+  variant: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size: 'sm' | 'md' | 'lg';
+  href?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  icon?: string;
+  className?: string;
+}
+
+// Props pour les formulaires
+export interface FormFieldProps {
+  label: string;
+  name: string;
+  type: 'text' | 'email' | 'tel' | 'textarea' | 'select' | 'checkbox';
+  placeholder?: string;
+  required?: boolean;
+  options?: { value: string; label: string }[];
+  validation?: {
+    pattern?: string;
+    minLength?: number;
+    maxLength?: number;
+    min?: number;
+    max?: number;
+  };
+}
+```
+
+### Interfaces de Configuration
+```typescript
+// Configuration du site
+export interface SiteConfig {
+  name: string;
+  description: string;
+  url: string;
+  author: {
+    name: string;
+    email: string;
+    avatar?: string;
+    bio?: string;
+    social: {
+      linkedin?: string;
+      github?: string;
+      twitter?: string;
+      instagram?: string;
+    };
+  };
+  seo: {
+    defaultTitle: string;
+    titleTemplate: string;
+    defaultDescription: string;
+    defaultImage: string;
+    keywords: string[];
+  };
+  contact: {
+    email: string;
+    phone?: string;
+    address?: string;
+    availability: string;
+  };
+}
+
+// Configuration des sections
+export interface SectionConfig {
+  numerotique: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    featuredCourses: number;
+    pricing: {
+      hourlyRate: number;
+      packageDiscount: number;
+    };
+  };
+  informatique: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    specialties: string[];
+    pricing: {
+      consultationRate: number;
+      developmentRate: number;
+      maintenanceRate: number;
+    };
+  };
+  services: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    paymentMethods: string[];
+    termsOfService: string;
+  };
+  infographie: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    portfolioLimit: number;
+    services: string[];
+  };
+  video: {
+    enabled: boolean;
+    title: string;
+    description: string;
+    showcaseLimit: number;
+    formats: string[];
+  };
+}
+```
+
+### Interfaces d'API (si applicable)
+```typescript
+// Réponses d'API
+export interface ApiResponse<T = any> {
+  success: boolean;
+  data?: T;
+  error?: string;
+  message?: string;
+  timestamp: Date;
+}
+
+// Requêtes de contact/réservation
+export interface ContactRequest {
+  type: 'contact' | 'booking' | 'quote';
+  service?: string;
+  urgency: Priority;
+  budget?: {
+    min: number;
+    max: number;
+    currency: 'EUR';
+  };
+  timeline?: string;
+  contactInfo: ContactInfo;
+  requirements: string;
+  attachments?: File[];
+}
+
+// Statistiques et métriques
+export interface ProjectMetrics {
+  totalProjects: number;
+  clientsSatisfied: number;
+  averageRating: number;
+  completionRate: number;
+  categories: {
+    [key: string]: number;
+  };
+  recentProjects: number;
+}
+```
+
+## Conventions de Nommage
+
+### Fichiers d'Interfaces
+- `types/common.ts` - Types génériques
+- `types/[section].ts` - Types spécifiques à une section
+- `types/api.ts` - Types d'API
+- `types/config.ts` - Types de configuration
+
+### Nommage des Interfaces
+- **Interfaces** : PascalCase avec suffixe descriptif
+  - `CourseProps`, `ServiceConfig`, `ContactRequest`
+- **Types** : PascalCase simple
+  - `Status`, `Level`, `Priority`
+- **Enums** : PascalCase avec valeurs en kebab-case
+  ```typescript
+  export enum CourseLevel {
+    BEGINNER = 'debutant',
+    INTERMEDIATE = 'intermediaire',
+    ADVANCED = 'avance',
+    EXPERT = 'expert'
+  }
+  ```
+
+### Import/Export
+```typescript
+// Export par défaut pour les interfaces principales
+export default interface Course extends BaseMetadata {
+  // ...
+}
+
+// Export nommé pour les types utilitaires
+export { Status, Level, Priority } from './common';
+export type { ContactInfo, Resource } from './common';
+```
+description:
+globs:
+alwaysApply: false
+---

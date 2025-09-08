@@ -1,0 +1,204 @@
+# Organisation du Contenu - Portfolio de Compétences
+
+## Structure des Données
+
+### Section Numérotique
+```typescript
+interface Course {
+  id: string;
+  title: string;
+  description: string;
+  level: 'debutant' | 'intermediaire' | 'avance';
+  duration: string; // ex: "2h30"
+  price?: number;
+  topics: string[];
+  prerequisites?: string[];
+  thumbnail: string;
+  isPublished: boolean;
+}
+
+interface Lesson {
+  id: string;
+  courseId: string;
+  title: string;
+  content: string;
+  videoUrl?: string;
+  duration: string;
+  order: number;
+  resources?: Resource[];
+}
+```
+
+### Section Informatique
+```typescript
+interface TechCourse {
+  id: string;
+  title: string;
+  description: string;
+  technology: string; // ex: "React", "Python", "Linux"
+  level: 'debutant' | 'intermediaire' | 'expert';
+  format: 'cours' | 'aide-personnalisee' | 'consultation';
+  price: number;
+  duration?: string;
+  availability: 'disponible' | 'complet' | 'bientot';
+}
+
+interface HelpRequest {
+  id: string;
+  category: 'developpement' | 'systeme' | 'reseau' | 'securite';
+  urgency: 'normale' | 'urgent' | 'critique';
+  estimatedHours: number;
+  hourlyRate: number;
+}
+```
+
+### Section Services Rémunérés
+```typescript
+interface Service {
+  id: string;
+  name: string;
+  description: string;
+  category: 'formation' | 'consultation' | 'developpement' | 'maintenance';
+  pricing: {
+    type: 'forfait' | 'horaire' | 'projet';
+    amount: number;
+    unit?: 'heure' | 'jour' | 'projet';
+  };
+  deliveryTime: string;
+  includes: string[];
+  testimonials?: Testimonial[];
+}
+
+interface Booking {
+  serviceId: string;
+  clientInfo: ContactInfo;
+  preferredDate: Date;
+  requirements: string;
+  budget?: number;
+}
+```
+
+### Section Infographie
+```typescript
+interface DesignProject {
+  id: string;
+  title: string;
+  category: 'logo' | 'branding' | 'web-design' | 'print' | 'illustration';
+  description: string;
+  images: string[];
+  client?: string;
+  year: number;
+  tools: string[]; // ex: ["Photoshop", "Illustrator", "Figma"]
+  tags: string[];
+  isFeatured: boolean;
+}
+
+interface DesignService {
+  id: string;
+  name: string;
+  description: string;
+  startingPrice: number;
+  turnaroundTime: string;
+  revisions: number;
+  deliverables: string[];
+}
+```
+
+### Section Montage Vidéo
+```typescript
+interface VideoProject {
+  id: string;
+  title: string;
+  type: 'montage' | 'motion-design' | 'animation' | 'correction-couleur';
+  description: string;
+  videoUrl: string;
+  thumbnail: string;
+  duration: string;
+  client?: string;
+  year: number;
+  software: string[]; // ex: ["Premiere Pro", "After Effects", "DaVinci Resolve"]
+  tags: string[];
+}
+
+interface VideoService {
+  id: string;
+  name: string;
+  description: string;
+  pricePerMinute?: number;
+  fixedPrice?: number;
+  deliveryTime: string;
+  includes: string[];
+}
+```
+
+## Organisation des Fichiers de Contenu
+
+### Structure des Dossiers
+```
+src/content/
+├── numerotique/
+│   ├── courses/           # Fichiers .md des cours
+│   └── lessons/           # Fichiers .md des leçons
+├── informatique/
+│   ├── courses/           # Cours techniques
+│   └── services/          # Services d'aide
+├── services/
+│   ├── offerings/         # Services proposés
+│   └── testimonials/      # Témoignages clients
+├── infographie/
+│   ├── projects/          # Projets de design
+│   └── services/          # Services de design
+└── video/
+    ├── projects/          # Projets vidéo
+    └── services/          # Services vidéo
+```
+
+### Conventions de Nommage des Fichiers
+- **Cours** : `cours-[technologie]-[niveau].md` (ex: `cours-react-debutant.md`)
+- **Projets** : `projet-[nom]-[annee].md` (ex: `projet-logo-entreprise-2024.md`)
+- **Services** : `service-[type].md` (ex: `service-consultation-technique.md`)
+
+### Métadonnées Frontmatter
+Chaque fichier de contenu doit inclure :
+
+```yaml
+---
+title: "Titre du contenu"
+description: "Description courte"
+category: "categorie-principale"
+tags: ["tag1", "tag2", "tag3"]
+publishedAt: "2024-01-15"
+updatedAt: "2024-01-20"
+featured: false
+price: 50 # optionnel
+duration: "2h" # optionnel
+level: "intermediaire" # optionnel
+---
+```
+
+## SEO et Accessibilité
+
+### Balises Meta Obligatoires
+- `title` : Titre unique par page
+- `description` : Description de 150-160 caractères
+- `keywords` : Mots-clés pertinents
+- `og:image` : Image de partage social
+- `canonical` : URL canonique
+
+### Accessibilité
+- Alt text pour toutes les images
+- Liens descriptifs (éviter "cliquez ici")
+- Hiérarchie des titres respectée (h1 → h2 → h3)
+- Contraste suffisant pour le texte
+- Navigation au clavier possible
+
+### Structure des URLs
+- `/numerotique/cours/[slug]`
+- `/informatique/aide/[slug]`
+- `/services/[slug]`
+- `/infographie/projets/[slug]`
+- `/video/realisations/[slug]`
+description:
+globs:
+alwaysApply: false
+---

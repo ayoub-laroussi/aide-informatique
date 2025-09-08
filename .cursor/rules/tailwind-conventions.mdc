@@ -1,0 +1,146 @@
+# Conventions Tailwind CSS
+
+## Palette de Couleurs par Section
+
+### Numérotique (Bleu)
+```css
+/* Couleurs principales */
+bg-blue-50, bg-blue-100, bg-blue-500, bg-blue-600
+text-blue-900, text-blue-800, text-blue-600
+border-blue-200, border-blue-300
+ring-blue-500, ring-blue-600
+
+/* Gradients */
+from-blue-500 to-blue-600
+from-blue-50 to-blue-100
+```
+
+### Informatique (Vert)
+```css
+/* Couleurs principales */
+bg-green-50, bg-green-100, bg-green-500, bg-green-600
+text-green-900, text-green-800, text-green-600
+border-green-200, border-green-300
+ring-green-500, ring-green-600
+
+/* Gradients */
+from-green-500 to-green-600
+from-green-50 to-green-100
+```
+
+### Services Rémunérés (Violet)
+```css
+/* Couleurs principales */
+bg-purple-50, bg-purple-100, bg-purple-500, bg-purple-600
+text-purple-900, text-purple-800, text-purple-600
+border-purple-200, border-purple-300
+ring-purple-500, ring-purple-600
+
+/* Gradients */
+from-purple-500 to-purple-600
+from-purple-50 to-purple-100
+```
+
+### Infographie (Rose)
+```css
+/* Couleurs principales */
+bg-pink-50, bg-pink-100, bg-pink-500, bg-pink-600
+text-pink-900, text-pink-800, text-pink-600
+border-pink-200, border-pink-300
+ring-pink-500, ring-pink-600
+
+/* Gradients */
+from-pink-500 to-pink-600
+from-pink-50 to-pink-100
+```
+
+### Montage Vidéo (Rouge)
+```css
+/* Couleurs principales */
+bg-red-50, bg-red-100, bg-red-500, bg-red-600
+text-red-900, text-red-800, text-red-600
+border-red-200, border-red-300
+ring-red-500, ring-red-600
+
+/* Gradients */
+from-red-500 to-red-600
+from-red-50 to-red-100
+```
+
+## Classes Utilitaires Communes
+
+### Layout et Espacement
+```css
+/* Conteneurs */
+container mx-auto px-4 sm:px-6 lg:px-8
+max-w-7xl max-w-4xl max-w-2xl
+
+/* Grilles */
+grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3
+gap-6 gap-8 gap-12
+
+/* Flexbox */
+flex flex-col items-center justify-between
+space-y-4 space-y-6 space-y-8
+```
+
+### Typographie
+```css
+/* Titres */
+text-3xl lg:text-4xl xl:text-5xl font-bold
+text-2xl lg:text-3xl font-semibold
+text-xl lg:text-2xl font-medium
+
+/* Corps de texte */
+text-base lg:text-lg text-gray-600 dark:text-gray-300
+text-sm text-gray-500 dark:text-gray-400
+
+/* Liens */
+text-blue-600 hover:text-blue-800 underline underline-offset-4
+```
+
+### Composants UI
+```css
+/* Boutons */
+px-6 py-3 rounded-lg font-medium transition-colors
+bg-blue-600 hover:bg-blue-700 text-white
+bg-white hover:bg-gray-50 text-gray-900 border border-gray-300
+
+/* Cards */
+bg-white dark:bg-gray-800 rounded-xl shadow-lg
+p-6 border border-gray-200 dark:border-gray-700
+
+/* Inputs */
+w-full px-4 py-2 border border-gray-300 rounded-lg
+focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+```
+
+## Mode Sombre
+Toujours prévoir les classes `dark:` pour :
+- `dark:bg-gray-900` pour les arrière-plans
+- `dark:text-white` pour les textes principaux
+- `dark:text-gray-300` pour les textes secondaires
+- `dark:border-gray-700` pour les bordures
+
+## Responsive Design
+- **Mobile First** : classes de base pour mobile
+- **Breakpoints** : `sm:`, `md:`, `lg:`, `xl:`, `2xl:`
+- **Espacement adaptatif** : `p-4 md:p-6 lg:p-8`
+- **Tailles de texte** : `text-base md:text-lg lg:text-xl`
+
+## Classes Personnalisées (si nécessaire)
+Utiliser `@apply` dans les fichiers CSS pour créer des classes réutilisables :
+
+```css
+.btn-primary {
+  @apply px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors;
+}
+
+.card-base {
+  @apply bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 border border-gray-200 dark:border-gray-700;
+}
+```
+description:
+globs:
+alwaysApply: false
+---

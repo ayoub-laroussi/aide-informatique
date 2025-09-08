@@ -1,0 +1,150 @@
+# Workflow de Développement - Portfolio
+
+## Commandes de Développement
+
+### Scripts NPM Essentiels
+```bash
+# Développement
+npm run dev          # Serveur de développement Astro
+npm run build        # Build de production
+npm run preview      # Aperçu du build
+npm run check        # Vérification TypeScript + Astro
+
+# Qualité de code
+npm run lint         # ESLint + Prettier
+npm run lint:fix     # Correction automatique
+npm run type-check   # Vérification TypeScript uniquement
+```
+
+### Structure des Branches Git
+- `main` - Production (protégée)
+- `develop` - Développement principal
+- `feature/[nom]` - Nouvelles fonctionnalités
+- `fix/[nom]` - Corrections de bugs
+- `content/[section]` - Ajout de contenu
+
+## Conventions de Commit
+
+### Format des Messages
+```
+type(scope): description courte
+
+Description détaillée si nécessaire
+
+Closes #123
+```
+
+### Types de Commit
+- `feat` - Nouvelle fonctionnalité
+- `fix` - Correction de bug
+- `docs` - Documentation
+- `style` - Formatage, style (pas de changement de code)
+- `refactor` - Refactorisation
+- `test` - Ajout/modification de tests
+- `chore` - Tâches de maintenance
+- `content` - Ajout/modification de contenu
+
+### Exemples
+```bash
+feat(numerotique): add course booking system
+fix(components): resolve mobile navigation issue
+content(infographie): add new design projects
+style(tailwind): update color palette consistency
+```
+
+## Processus de Développement
+
+### 1. Avant de Commencer
+```bash
+# Créer une nouvelle branche
+git checkout develop
+git pull origin develop
+git checkout -b feature/nouvelle-fonctionnalite
+
+# Installer les dépendances si nécessaire
+npm install
+```
+
+### 2. Pendant le Développement
+- **Commits fréquents** avec des messages clairs
+- **Tests réguliers** sur différents écrans
+- **Vérification des types** avec `npm run check`
+- **Respect des conventions** Tailwind et Astro
+
+### 3. Avant de Merger
+```bash
+# Vérifications obligatoires
+npm run lint          # Pas d'erreurs de style
+npm run type-check    # Pas d'erreurs TypeScript
+npm run build         # Build réussi
+npm run preview       # Test du build
+```
+
+## Organisation du Travail
+
+### Priorités par Section
+1. **Structure de base** - Layouts, navigation, footer
+2. **Page d'accueil** - Présentation générale, sections principales
+3. **Numérotique** - Cours, système de réservation
+4. **Informatique** - Services techniques, aide personnalisée
+5. **Services rémunérés** - Tarifs, réservations, paiements
+6. **Infographie** - Portfolio, galerie, services design
+7. **Montage vidéo** - Showcase, services vidéo
+8. **Optimisations** - SEO, performance, accessibilité
+
+### Checklist par Fonctionnalité
+- [ ] Interface utilisateur responsive
+- [ ] Types TypeScript complets
+- [ ] Composants Astro optimisés
+- [ ] Classes Tailwind cohérentes
+- [ ] Contenu réel (pas de Lorem Ipsum)
+- [ ] Images optimisées avec alt text
+- [ ] Navigation fonctionnelle
+- [ ] SEO meta tags
+- [ ] Test sur mobile/desktop
+- [ ] Performance acceptable (Lighthouse > 90)
+
+## Déploiement
+
+### Environnements
+- **Développement** - Local (`npm run dev`)
+- **Staging** - Branche `develop` (auto-deploy)
+- **Production** - Branche `main` (manuel)
+
+### Checklist de Déploiement
+- [ ] Build sans erreurs
+- [ ] Tests de régression passés
+- [ ] Images et assets optimisés
+- [ ] Variables d'environnement configurées
+- [ ] Certificats SSL valides
+- [ ] Sauvegardes à jour
+- [ ] Monitoring actif
+
+## Maintenance Continue
+
+### Tâches Régulières
+- **Hebdomadaire** : Mise à jour du contenu
+- **Mensuel** : Dépendances npm, sécurité
+- **Trimestriel** : Audit performance, SEO
+- **Annuel** : Refonte design, nouvelles fonctionnalités
+
+### Monitoring
+- **Performance** - Core Web Vitals
+- **Erreurs** - Console logs, 404s
+- **SEO** - Positions, trafic organique
+- **Conversion** - Formulaires de contact, réservations
+
+## Bonnes Pratiques Générales
+
+1. **Code propre** - Fonctions courtes, noms explicites
+2. **Réutilisabilité** - Composants modulaires
+3. **Performance** - Images optimisées, code minifié
+4. **Accessibilité** - Navigation clavier, contraste
+5. **SEO** - Meta tags, structure sémantique
+6. **Sécurité** - Validation inputs, HTTPS
+7. **Mobile-first** - Design responsive
+8. **Documentation** - README à jour, commentaires utiles
+description:
+globs:
+alwaysApply: false
+---
