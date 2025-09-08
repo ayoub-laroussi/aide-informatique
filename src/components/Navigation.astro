@@ -1,0 +1,94 @@
+---
+// Navigation principale du site
+---
+
+<nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900/80 backdrop-blur-md border-b border-gray-800">
+  <div class="container mx-auto px-6 py-4">
+    <div class="flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center space-x-2">
+        <div class="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+          <span class="text-white font-bold text-sm">AI</span>
+        </div>
+        <span class="text-xl font-bold gradient-text">Aide Informatique</span>
+      </div>
+
+      <!-- Menu Desktop -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#accueil" class="text-gray-300 hover:text-white transition-colors duration-300">Accueil</a>
+        <a href="#numerotique" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Numérotique</a>
+        <a href="#informatique" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Informatique</a>
+        <a href="#services" class="text-gray-300 hover:text-purple-400 transition-colors duration-300">Services</a>
+        <a href="#infographie" class="text-gray-300 hover:text-pink-400 transition-colors duration-300">Infographie</a>
+        <a href="#video" class="text-gray-300 hover:text-red-400 transition-colors duration-300">Vidéo</a>
+        <a href="#contact" class="btn-gradient px-6 py-2 rounded-full text-white font-medium">Contact</a>
+      </div>
+
+      <!-- Menu Mobile Button -->
+      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-gray-800">
+      <div class="flex flex-col space-y-4 pt-4">
+        <a href="#accueil" class="text-gray-300 hover:text-white transition-colors duration-300">Accueil</a>
+        <a href="#numerotique" class="text-gray-300 hover:text-blue-400 transition-colors duration-300">Numérotique</a>
+        <a href="#informatique" class="text-gray-300 hover:text-green-400 transition-colors duration-300">Informatique</a>
+        <a href="#services" class="text-gray-300 hover:text-purple-400 transition-colors duration-300">Services</a>
+        <a href="#infographie" class="text-gray-300 hover:text-pink-400 transition-colors duration-300">Infographie</a>
+        <a href="#video" class="text-gray-300 hover:text-red-400 transition-colors duration-300">Vidéo</a>
+        <a href="#contact" class="btn-gradient px-6 py-2 rounded-full text-white font-medium inline-block text-center">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Toggle mobile menu
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  
+  mobileMenuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e: Event) {
+      e.preventDefault();
+      const href = (e.currentTarget as HTMLAnchorElement).getAttribute('href');
+      const target = href ? document.querySelector(href) : null;
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+        // Close mobile menu if open
+        mobileMenu?.classList.add('hidden');
+      }
+    });
+  });
+
+  // Hide/show navigation on scroll
+  let lastScrollY = window.scrollY;
+  const nav = document.querySelector('nav');
+  
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > lastScrollY && window.scrollY > 100) {
+      nav?.classList.add('-translate-y-full');
+    } else {
+      nav?.classList.remove('-translate-y-full');
+    }
+    lastScrollY = window.scrollY;
+  });
+</script>
+
+<style>
+  nav {
+    transition: transform 0.3s ease-in-out;
+  }
+</style> 
